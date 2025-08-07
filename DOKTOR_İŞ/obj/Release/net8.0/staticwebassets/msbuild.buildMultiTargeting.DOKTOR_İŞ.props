@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\DOKTOR_İŞ.props" />
+</Project>

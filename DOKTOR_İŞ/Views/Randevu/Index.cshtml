@@ -1,0 +1,205 @@
+@model List<DOKTOR_İŞ.Models.Randevu>
+@{
+    ViewBag.Title = "Randevu Listesi";
+    var durum = Context.Request.Query["durum"].ToString();
+}
+<div class="container mt-5">
+    <div class="main-content-card">
+        @await Component.InvokeAsync("HaftalikRandevu")
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Randevu Listesi</h2>
+        <a href="/Randevu/Ekle" class="btn btn-success">+ Yeni Randevu</a>
+    </div>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input type="text" name="arama" class="form-control" placeholder="Hasta adına göre ara..." value="@Context.Request.Query["arama"]" />
+        </div>
+        <div class="col-md-3">
+            <input type="date" name="tarih" class="form-control" value="@Context.Request.Query["tarih"]" />
+        </div>
+        <div class="col-md-3">
+            <select name="durum" class="form-control">
+                <option value="Tümü" selected="@(durum == "Tümü" ? "selected" : null)">Tüm Durumlar</option>
+                <option value="Bekliyor" selected="@(durum == "Bekliyor" ? "selected" : null)">Bekliyor</option>
+                <option value="Tamamlandı" selected="@(durum == "Tamamlandı" ? "selected" : null)">Tamamlandı</option>
+                <option value="İptal" selected="@(durum == "İptal" ? "selected" : null)">İptal</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary">Filtrele</button>
+        </div>
+    </form>
+    <div id="randevuTablosu">
+        <table class="table table-striped table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Hasta Adı</th>
+                    <th>Tarih</th>
+                    <th>Açıklama</th>
+                    <th>Oluşturan</th>
+                    <th>Durum</th>
+                    <th style="width: 200px;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Randevu bulunamadı.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    var rowClass = item.Durum == "Tamamlandı" ? "table-success" : 
+                                  item.Durum == "İptal" ? "table-danger" : "";
+                    
+                    <tr id="randevu-@item.Id" class="@rowClass">
+                        <td>@item.HastaAdi</td>
+                        <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@item.Aciklama</td>
+                        <td><span class="badge bg-info">@item.OlusturanKullanici</span></td>
+                        <td>
+                            @if (item.Durum == "Bekliyor")
+                            {
+                                <span class="badge bg-warning">@item.Durum</span>
+                            }
+                            else if (item.Durum == "Tamamlandı")
+                            {
+                                <span class="badge bg-success">@item.Durum</span>
+                                <br><small class="text-muted">@item.TamamlanmaTarihi?.ToString("dd.MM.yyyy HH:mm")</small>
+                                <br><small class="text-muted">@item.TamamlayanKullanici</small>
+                            }
+                            else if (item.Durum == "İptal")
+                            {
+                                <span class="badge bg-danger">@item.Durum</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.Durum == "Bekliyor")
+                            {
+                                <button onclick="randevuTamamla(@item.Id, '@item.HastaAdi')" class="btn btn-success btn-sm me-1">
+                                    <i class="bi bi-check-circle"></i> Tamamla
+                                </button>
+                                <button onclick="randevuIptal(@item.Id, '@item.HastaAdi')" class="btn btn-warning btn-sm me-1">
+                                    <i class="bi bi-x-circle"></i> İptal
+                                </button>
+                            }
+                            <a href="/Randevu/Duzenle/@item.Id" class="btn btn-warning btn-sm me-1">
+                                <i class="bi bi-pencil"></i> Düzenle
+                            </a>
+                            <button onclick="randevuSil(@item.Id, '@item.HastaAdi')" class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash"></i> Sil
+                            </button>
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Toast Bildirimleri -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="basariliToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+            <i class="bi bi-check-circle me-2"></i>
+            <strong class="me-auto">Başarılı</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body" id="basariliMesaj"></div>
+    </div>
+    
+    <div id="hataToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-danger text-white">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <strong class="me-auto">Hata</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body" id="hataMesaj"></div>
+    </div>
+</div>
+
+<script>
+function randevuSil(id, hastaAdi) {
+    if (confirm(`"${hastaAdi}" adlı randevuyu silmek istediğinize emin misiniz?`)) {
+        fetch(`/Randevu/Sil/${id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                document.getElementById(`randevu-${id}`).remove();
+                document.getElementById('basariliMesaj').textContent = `"${hastaAdi}" adlı randevu başarıyla silindi.`;
+                new bootstrap.Toast(document.getElementById('basariliToast')).show();
+                
+                const tbody = document.querySelector('tbody');
+                if (tbody.children.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Randevu bulunamadı.</td></tr>';
+                }
+            } else {
+                throw new Error('Silme işlemi başarısız');
+            }
+        })
+        .catch(error => {
+            document.getElementById('hataMesaj').textContent = 'Randevu silinirken bir hata oluştu.';
+            new bootstrap.Toast(document.getElementById('hataToast')).show();
+        });
+    }
+}
+
+function randevuTamamla(id, hastaAdi) {
+    if (confirm(`"${hastaAdi}" adlı randevuyu tamamlandı olarak işaretlemek istediğinize emin misiniz?`)) {
+        fetch(`/Randevu/Tamamla/${id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload(); // Sayfayı yenile
+                document.getElementById('basariliMesaj').textContent = `"${hastaAdi}" adlı randevu tamamlandı.`;
+                new bootstrap.Toast(document.getElementById('basariliToast')).show();
+            } else {
+                throw new Error(data.message || 'Tamamlama işlemi başarısız');
+            }
+        })
+        .catch(error => {
+            document.getElementById('hataMesaj').textContent = error.message || 'Randevu tamamlanırken bir hata oluştu.';
+            new bootstrap.Toast(document.getElementById('hataToast')).show();
+        });
+    }
+}
+
+function randevuIptal(id, hastaAdi) {
+    if (confirm(`"${hastaAdi}" adlı randevuyu iptal etmek istediğinize emin misiniz?`)) {
+        fetch(`/Randevu/Iptal/${id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload(); // Sayfayı yenile
+                document.getElementById('basariliMesaj').textContent = `"${hastaAdi}" adlı randevu iptal edildi.`;
+                new bootstrap.Toast(document.getElementById('basariliToast')).show();
+            } else {
+                throw new Error(data.message || 'İptal işlemi başarısız');
+            }
+        })
+        .catch(error => {
+            document.getElementById('hataMesaj').textContent = error.message || 'Randevu iptal edilirken bir hata oluştu.';
+            new bootstrap.Toast(document.getElementById('hataToast')).show();
+        });
+    }
+}
+</script>

@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 7,
+    "HastaAdi": "deneme3",
+    "Tarih": "2025-08-07T19:35:00",
+    "Aciklama": "a",
+    "OlusturanKullanici": null,
+    "Durum": "Tamamlandı",
+    "TamamlanmaTarihi": "2025-08-07T20:30:02.3300163+03:00",
+    "TamamlayanKullanici": "Deniz"
+  },
+  {
+    "Id": 8,
+    "HastaAdi": "mustafa",
+    "Tarih": "2025-08-07T22:03:00",
+    "Aciklama": "dd",
+    "OlusturanKullanici": "Deniz",
+    "Durum": "İptal",
+    "TamamlanmaTarihi": null,
+    "TamamlayanKullanici": null
+  },
+  {
+    "Id": 9,
+    "HastaAdi": "son deneme",
+    "Tarih": "2025-08-09T22:34:00",
+    "Aciklama": "denee",
+    "OlusturanKullanici": "Deniz",
+    "Durum": "Tamamlandı",
+    "TamamlanmaTarihi": "2025-08-07T20:32:24.8439696+03:00",
+    "TamamlayanKullanici": "Deniz"
+  },
+  {
+    "Id": 10,
+    "HastaAdi": "yayınla",
+    "Tarih": "2025-08-08T21:04:00",
+    "Aciklama": "denemelerr",
+    "OlusturanKullanici": "Deniz",
+    "Durum": "Bekliyor",
+    "TamamlanmaTarihi": null,
+    "TamamlayanKullanici": null
+  }
+]

@@ -1,0 +1,54 @@
+@{
+    ViewBag.Title = "Giriş Yap";
+}
+<style>
+    body {
+        min-height: 100vh;
+        background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center center/cover no-repeat fixed;
+    }
+    .blur-bg {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        width: 100vw; height: 100vh;
+        z-index: 0;
+        backdrop-filter: blur(8px) brightness(0.7);
+        -webkit-backdrop-filter: blur(8px) brightness(0.7);
+    }
+    .login-card {
+        position: relative;
+        z-index: 1;
+        margin-top: 5vh;
+        background: rgba(255,255,255,0.92);
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+</style>
+<div class="blur-bg"></div>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card login-card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Giriş Yap</h4>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Hata</div>
+                    }
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Kullanıcı Adı</label>
+                            <input name="kullaniciAdi" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Şifre</label>
+                            <input name="sifre" type="password" class="form-control" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

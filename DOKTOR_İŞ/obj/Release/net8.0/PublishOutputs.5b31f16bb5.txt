@@ -1,0 +1,11 @@
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\DOKTOR_İŞ.exe
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\appsettings.Development.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\appsettings.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\islemler.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\randevular.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\randevular_arsiv.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\DOKTOR_İŞ.dll
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\DOKTOR_İŞ.deps.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\DOKTOR_İŞ.runtimeconfig.json
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\DOKTOR_İŞ.pdb
+C:\Users\musso\source\repos\DOKTOR_İŞ\DOKTOR_İŞ\obj\Release\net8.0\PubTmp\Out\Newtonsoft.Json.dll

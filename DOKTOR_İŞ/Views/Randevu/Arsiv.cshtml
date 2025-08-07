@@ -1,0 +1,62 @@
+@model List<DOKTOR_İŞ.Models.Randevu>
+@{
+    ViewBag.Title = "Arşiv";
+    var arsivDosyalari = ViewBag.ArsivDosyalari as List<string>;
+    var seciliDosya = ViewBag.SeciliDosya as string;
+}
+<div class="container mt-5">
+    <div class="main-content-card">
+        <h2 class="mb-4">Arşivlenmiş Randevu Dosyaları</h2>
+        <ul class="list-group mb-4">
+            @if (arsivDosyalari == null || arsivDosyalari.Count == 0)
+            {
+                <li class="list-group-item text-muted">Arşiv dosyası yok.</li>
+            }
+            else
+            {
+                foreach (var dosya in arsivDosyalari)
+                {
+                    <li class="list-group-item @(seciliDosya == dosya ? "active" : "")">
+                        <a href="/Randevu/Arsiv?dosya=@dosya" class="@(seciliDosya == dosya ? "text-white" : "")" style="text-decoration:none;">@dosya</a>
+                    </li>
+                }
+            }
+        </ul>
+        @if (Model != null)
+        {
+            <h4 class="mb-3">@seciliDosya içeriği</h4>
+            <table class="table table-striped table-bordered shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Hasta Adı</th>
+                        <th>Tarih</th>
+                        <th>Açıklama</th>
+                        <th>Oluşturan</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Bu arşiv dosyasında randevu yok.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.HastaAdi</td>
+                            <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@item.Aciklama</td>
+                            <td>@item.OlusturanKullanici</td>
+                            <td>@item.Durum</td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

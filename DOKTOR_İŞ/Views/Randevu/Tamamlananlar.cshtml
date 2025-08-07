@@ -1,0 +1,46 @@
+@model List<DOKTOR_İŞ.Models.Randevu>
+@{
+    ViewBag.Title = "Tamamlanan Randevular";
+}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Tamamlanan Randevular</h2>
+        <a href="/Randevu" class="btn btn-primary">← Geri Dön</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered shadow-sm">
+            <thead class="table-success">
+                <tr>
+                    <th>Hasta Adı</th>
+                    <th>Randevu Tarihi</th>
+                    <th>Açıklama</th>
+                    <th>Oluşturan</th>
+                    <th>Tamamlanma Tarihi</th>
+                    <th>Tamamlayan</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Henüz tamamlanan randevu yok.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr class="table-success">
+                        <td>@item.HastaAdi</td>
+                        <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@item.Aciklama</td>
+                        <td><span class="badge bg-info">@item.OlusturanKullanici</span></td>
+                        <td>@item.TamamlanmaTarihi?.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td><span class="badge bg-success">@item.TamamlayanKullanici</span></td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

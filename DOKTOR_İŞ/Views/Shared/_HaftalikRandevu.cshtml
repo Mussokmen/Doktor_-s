@@ -1,0 +1,79 @@
+@model DOKTOR_İŞ.Models.HaftalikRandevuViewModel
+@{
+    var gunler = new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday };
+    var gunAdlari = new Dictionary<DayOfWeek, string> {
+        { DayOfWeek.Monday, "Pazartesi" },
+        { DayOfWeek.Tuesday, "Salı" },
+        { DayOfWeek.Wednesday, "Çarşamba" },
+        { DayOfWeek.Thursday, "Perşembe" },
+        { DayOfWeek.Friday, "Cuma" },
+        { DayOfWeek.Saturday, "Cumartesi" },
+        { DayOfWeek.Sunday, "Pazar" }
+    };
+}
+<div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+        <strong>Bu Haftanın Randevuları</strong>
+    </div>
+    <div class="card-body p-2">
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        @foreach (var gun in gunler)
+                        {
+                            <th>@gunAdlari[gun]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        @foreach (var gun in gunler)
+                        {
+                            <td style="min-width: 150px;">
+                                @if (Model.GunlereGoreRandevular.ContainsKey(gun))
+                                {
+                                    var randevular = Model.GunlereGoreRandevular[gun]
+                                        .Where(x => x.Durum != "İptal")
+                                        .OrderBy(x => x.Tarih)
+                                        .ToList();
+                                    if (randevular.Count > 0)
+                                    {
+                                        foreach (var r in randevular)
+                                        {
+                                            if (r.Durum == "Bekliyor")
+                                            {
+                                                <div class="mb-2 p-2 bg-warning text-dark border rounded">
+                                                    <div class="fw-bold">@r.HastaAdi</div>
+                                                    <div class="small">@r.Tarih.ToString("HH:mm")</div>
+                                                    <div class="text-muted small">@r.Aciklama</div>
+                                                </div>
+                                            }
+                                            else if (r.Durum == "Tamamlandı")
+                                            {
+                                                <div class="mb-2 p-2 bg-success text-white border rounded">
+                                                    <div class="fw-bold">@r.HastaAdi</div>
+                                                    <div class="small">@r.Tarih.ToString("HH:mm")</div>
+                                                    <div class="text-white-50 small">@r.Aciklama</div>
+                                                </div>
+                                            }
+                                            // İptal olanlar hiç gösterilmeyecek
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">-</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">-</span>
+                                }
+                            </td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

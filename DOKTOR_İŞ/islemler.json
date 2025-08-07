@@ -1,0 +1,114 @@
+[
+  {
+    "Id": 1,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Ekleme",
+    "Detay": "Yeni randevu eklendi: mustafa - 07.08.2025 22:03",
+    "Tarih": "2025-08-07T20:03:50.0808439+03:00"
+  },
+  {
+    "Id": 2,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Silme",
+    "Detay": "Randevu silindi: deniz boztepe - 10.08.2025 22:24",
+    "Tarih": "2025-08-07T20:04:10.6691644+03:00"
+  },
+  {
+    "Id": 3,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Silme",
+    "Detay": "Randevu silindi: deneme - 09.08.2025 23:31",
+    "Tarih": "2025-08-07T20:04:14.1432426+03:00"
+  },
+  {
+    "Id": 4,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Tamamlama",
+    "Detay": "Randevu tamamlandı: ahmet - 08.08.2025 21:51",
+    "Tarih": "2025-08-07T20:29:52.3031958+03:00"
+  },
+  {
+    "Id": 5,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "İptal",
+    "Detay": "Randevu iptal edildi: mustafa - 07.08.2025 22:03",
+    "Tarih": "2025-08-07T20:29:56.2336139+03:00"
+  },
+  {
+    "Id": 6,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Tamamlama",
+    "Detay": "Randevu tamamlandı: deneme3 - 07.08.2025 19:35",
+    "Tarih": "2025-08-07T20:30:02.3344982+03:00"
+  },
+  {
+    "Id": 7,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Ekleme",
+    "Detay": "Yeni randevu eklendi: son deneme - 22.08.2025 23:31",
+    "Tarih": "2025-08-07T20:31:28.7137019+03:00"
+  },
+  {
+    "Id": 8,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "İptal",
+    "Detay": "Randevu iptal edildi: son deneme - 22.08.2025 23:31",
+    "Tarih": "2025-08-07T20:31:54.9448508+03:00"
+  },
+  {
+    "Id": 9,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Silme",
+    "Detay": "Randevu silindi: son deneme - 22.08.2025 23:31",
+    "Tarih": "2025-08-07T20:31:58.2145123+03:00"
+  },
+  {
+    "Id": 10,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Ekleme",
+    "Detay": "Yeni randevu eklendi: son deneme - 09.08.2025 22:34",
+    "Tarih": "2025-08-07T20:32:15.4499322+03:00"
+  },
+  {
+    "Id": 11,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Tamamlama",
+    "Detay": "Randevu tamamlandı: son deneme - 09.08.2025 22:34",
+    "Tarih": "2025-08-07T20:32:24.8460659+03:00"
+  },
+  {
+    "Id": 12,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Silme",
+    "Detay": "Randevu silindi: ahmet - 08.08.2025 21:51",
+    "Tarih": "2025-08-07T20:35:08.165707+03:00"
+  },
+  {
+    "Id": 13,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Silme",
+    "Detay": "Randevu silindi: deneme2 - 07.08.2025 19:33",
+    "Tarih": "2025-08-07T20:35:10.3998384+03:00"
+  },
+  {
+    "Id": 14,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Silme",
+    "Detay": "Randevu silindi: mehmet - 07.08.2025 19:24",
+    "Tarih": "2025-08-07T20:35:12.4315728+03:00"
+  },
+  {
+    "Id": 15,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Ekleme",
+    "Detay": "Yeni randevu eklendi: yayınla - 08.08.2025 21:04",
+    "Tarih": "2025-08-07T21:04:36.409303+03:00"
+  },
+  {
+    "Id": 16,
+    "KullaniciAdi": "Deniz",
+    "IslemTuru": "Güncelleme",
+    "Detay": "Randevu güncellendi: son deneme - 09.08.2025 22:34",
+    "Tarih": "2025-08-07T21:05:01.3668486+03:00"
+  }
+]

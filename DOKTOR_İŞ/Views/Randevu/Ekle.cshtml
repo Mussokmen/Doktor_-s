@@ -1,0 +1,100 @@
+@model DOKTOR_İŞ.Models.Randevu
+@{
+    ViewBag.Title = "Randevu Ekle";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Yeni Randevu Ekle</h4>
+                </div>
+                <div class="card-body">
+                    <form id="randevuForm">
+                        <div class="mb-3">
+                            <label class="form-label">Hasta Adı</label>
+                            <input name="HastaAdi" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tarih</label>
+                            <input name="Tarih" type="datetime-local" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Açıklama</label>
+                            <textarea name="Aciklama" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-success">Kaydet</button>
+                            <a href="/Randevu" class="btn btn-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Bildirimleri -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="basariliToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+            <i class="bi bi-check-circle me-2"></i>
+            <strong class="me-auto">Başarılı</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body" id="basariliMesaj"></div>
+    </div>
+    
+    <div id="hataToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-danger text-white">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <strong class="me-auto">Hata</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body" id="hataMesaj"></div>
+    </div>
+</div>
+
+<script>
+document.getElementById('randevuForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = {
+        HastaAdi: formData.get('HastaAdi'),
+        Tarih: formData.get('Tarih'),
+        Aciklama: formData.get('Aciklama')
+    };
+    
+    fetch('/Randevu/Ekle', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Başarı mesajı göster
+            document.getElementById('basariliMesaj').textContent = 'Randevu başarıyla eklendi!';
+            new bootstrap.Toast(document.getElementById('basariliToast')).show();
+            
+            // Formu temizle
+            document.getElementById('randevuForm').reset();
+            
+            // 2 saniye sonra ana sayfaya yönlendir
+            setTimeout(() => {
+                window.location.href = '/Randevu';
+            }, 2000);
+        } else {
+            throw new Error(data.message || 'Bir hata oluştu');
+        }
+    })
+    .catch(error => {
+        // Hata mesajı göster
+        document.getElementById('hataMesaj').textContent = error.message || 'Randevu eklenirken bir hata oluştu.';
+        new bootstrap.Toast(document.getElementById('hataToast')).show();
+    });
+});
+</script>

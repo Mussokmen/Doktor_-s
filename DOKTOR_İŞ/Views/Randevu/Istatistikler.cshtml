@@ -1,0 +1,89 @@
+@{
+    ViewBag.Title = "İstatistikler";
+}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Randevu İstatistikleri</h2>
+        <a href="/Randevu" class="btn btn-primary">← Geri Dön</a>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h3 class="card-title">@ViewBag.Toplam</h3>
+                    <p class="card-text">Toplam Randevu</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h3 class="card-title">@ViewBag.Bekleyen</h3>
+                    <p class="card-text">Bekleyen Randevu</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h3 class="card-title">@ViewBag.Tamamlanan</h3>
+                    <p class="card-text">Tamamlanan Randevu</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-danger text-white">
+                <div class="card-body text-center">
+                    <h3 class="card-title">@ViewBag.Iptal</h3>
+                    <p class="card-text">İptal Edilen Randevu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    @if (ViewBag.Toplam > 0)
+    {
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Tamamlanma Oranı</h5>
+                    </div>
+                    <div class="card-body">
+                        @{
+                            var tamamlanmaOrani = ViewBag.Toplam > 0 ? (ViewBag.Tamamlanan * 100.0 / ViewBag.Toplam) : 0;
+                        }
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-success" style="width: @tamamlanmaOrani%"></div>
+                        </div>
+                        <p class="mb-0">%@tamamlanmaOrani.ToString("F1") tamamlanma oranı</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">İptal Oranı</h5>
+                    </div>
+                    <div class="card-body">
+                        @{
+                            var iptalOrani = ViewBag.Toplam > 0 ? (ViewBag.Iptal * 100.0 / ViewBag.Toplam) : 0;
+                        }
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-danger" style="width: @iptalOrani%"></div>
+                        </div>
+                        <p class="mb-0">%@iptalOrani.ToString("F1") iptal oranı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle me-2"></i>
+            Henüz randevu kaydı bulunmuyor.
+        </div>
+    }
+</div>
